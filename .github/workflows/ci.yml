@@ -13,10 +13,11 @@ concurrency:
   # Cancel superseded runs for the SAME PR only. Never cancel a push to main:
   # cancellation kills the whole run, including its `publish` job, and the
   # follow-up non-shipping push then skips — losing the release entirely.
-  # github.head_ref is set only on pull_request events, so main pushes and
+  # The PR number is set only on pull_request events, so main pushes and
   # workflow_dispatch fall back to the unique run id and never cancel each
-  # other. `publish` serialises itself via its own `group: publish`.
-  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  # other. It is unique per PR, unlike github.head_ref, which two forks can
+  # share. `publish` serialises itself via its own `group: publish`.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 # Default GITHUB_TOKEN scope for every job. Jobs that genuinely need more —
