@@ -16,10 +16,7 @@ import * as http from "node:http";
 import { HEALTH_SERVICE, PROBE_TIMEOUT_MS } from "./constants";
 
 export type PortProbe =
-  | { status: "valid" }
-  | { status: "free" }
-  | { status: "foreign" }
-  | { status: "timeout" };
+  { status: "valid" } | { status: "free" } | { status: "foreign" } | { status: "timeout" };
 
 interface HealthResult {
   kind: "service" | "other" | "refused" | "timeout";
