@@ -14,7 +14,7 @@
   },
   "homepage": "https://github.com/singlebarrellabs/vscode-mcp-server#readme",
   "engines": {
-    "vscode": "^1.140.0"
+    "vscode": "^1.150.0"
   },
   "icon": "icon.png",
   "categories": [
@@ -103,7 +103,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@types/node": "^26.6.11",
-    "@types/vscode": "^1.140.0",
+    "@types/vscode": "^1.150.0",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
     "markdownlint-cli2": "^0.24.2",
