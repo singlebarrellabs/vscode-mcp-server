@@ -741,7 +741,7 @@ export function registerWorkspaceTools(server: ToolRegistrar): void {
           if (p.kind === "delete") continue;
           const key = uriKey(p.uri);
           const doc = openDocument(p.uri);
-          if (!doc || doc.isDirty !== true || typeof doc.save !== "function") continue;
+          if (doc?.isDirty !== true || typeof doc.save !== "function") continue;
           if (dirtyBefore.get(key) === true) {
             leftDirty.push(p.uri.fsPath);
             continue;
