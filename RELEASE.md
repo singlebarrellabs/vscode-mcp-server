@@ -1,6 +1,13 @@
 # Release Process
 
-All publishing happens from GitHub Actions — no local login needed.
+All publishing happens from GitHub Actions, with no local login needed.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs typecheck, lint, the shipped-imports check,
+unit tests, the extension package (`.vsix`) build, and end-to-end tests on
+Linux, macOS, and Windows. Merging to `main` publishes a stable release only when the merge
+ships a change (see below).
 
 ## Stable (auto on merge to main)
 
@@ -17,7 +24,7 @@ When it does publish, the workflow:
 1. Resolves the version to publish from the marketplace: one patch above
    whichever of `package.json` or the newest published stable version is
    higher. `package.json` is a floor, not the record — see below.
-2. Publishes that VSIX to the
+2. Publishes that `.vsix` to the
    [Marketplace](https://marketplace.visualstudio.com/items?itemName=nabheet.vscode-ide-mcp).
    A failed publish is retried up to 3 times. PR pre-releases live on the
    separate `0.9.x` line, so this stable patch bump never collides with them.
@@ -49,3 +56,9 @@ Marketplace pre-release channel:
 - The published version is commented on the PR.
 
 Pre-release publishes do NOT create tags and do NOT touch `package.json`.
+
+## Local packaging
+
+Build a local `.vsix` for testing with `npx @vscode/vsce package`. CI packages
+the extension as `vscode-ide-mcp-ci.vsix` and attaches the release `.vsix` to
+the GitHub Release.
